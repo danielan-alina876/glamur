@@ -220,6 +220,148 @@
             .bottom-controls { gap: 10px; flex-wrap: wrap; }
             .top-ticker { font-size: 0.7rem; }
         }
+            /* --- СТИЛИ ДЛЯ НОВОЙ ОБЛОЖКИ --- */
+    .glossy-cover {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        background-color: #fff;
+        overflow: hidden;
+        /* В общем журнале нам не нужны рамки и тени обложки, их дает сама страница */
+        border: none;
+        box-shadow: none;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .cover-image {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        z-index: 1;
+        filter: contrast(1.1) saturate(1.2);
+    }
+
+    .cover-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.6) 100%);
+        z-index: 2;
+    }
+
+    .masthead {
+        position: absolute;
+        top: 15px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(3rem, 10vw, 6.5rem);
+        font-weight: 900;
+        color: #ff007f;
+        line-height: 0.8;
+        letter-spacing: -3px;
+        z-index: 5;
+        text-shadow: 3px 3px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 6px 6px 10px rgba(0,0,0,0.4);
+    }
+
+    .sub-masthead {
+        position: absolute;
+        top: 90px;
+        width: 100%;
+        text-align: center;
+        font-family: 'Oswald', sans-serif;
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        color: #fff;
+        text-shadow: 2px 2px 0 #000;
+        z-index: 5;
+    }
+
+    .main-teaser {
+        position: absolute;
+        top: 45%;
+        left: 20px;
+        width: 80%;
+        z-index: 5;
+    }
+    .main-teaser h1 {
+        font-family: 'Oswald', sans-serif;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        color: #fff;
+        line-height: 1;
+        text-transform: uppercase;
+        margin: 0 0 10px 0;
+        text-shadow: 3px 3px 0 #000;
+    }
+    .main-teaser h1 span { color: #ffd700; }
+    .main-teaser p {
+        font-size: 1rem;
+        font-weight: 900;
+        color: #fff;
+        text-shadow: 2px 2px 0 #000;
+        margin: 0;
+        background: #ff007f;
+        display: inline-block;
+        padding: 5px 10px;
+        text-transform: uppercase;
+    }
+
+    .teaser {
+        position: absolute;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 900;
+        line-height: 1.1;
+        color: #fff;
+        text-transform: uppercase;
+        z-index: 5;
+        text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+    }
+    .teaser span { display: block; color: #ffd700; font-size: 1rem; }
+
+    .teaser-top-left { top: 140px; left: 20px; text-align: left; }
+    .teaser-top-right { top: 140px; right: 20px; text-align: right; }
+    .teaser-bottom-left { bottom: 80px; left: 20px; text-align: left; font-size: 1rem; color: #ff007f; text-shadow: 2px 2px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff; }
+    .teaser-bottom-right { bottom: 80px; right: 20px; text-align: right; }
+
+    .cover-footer {
+        position: absolute;
+        bottom: 15px;
+        left: 20px;
+        right: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        z-index: 5;
+    }
+
+    .price-tag {
+        background: #fff;
+        color: #000;
+        font-weight: 900;
+        padding: 5px 10px;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        transform: rotate(-2deg);
+        box-shadow: 2px 2px 0 #000;
+    }
+
+    .barcode {
+        background: #fff;
+        padding: 5px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: 2px 2px 0 #000;
+    }
+    .barcode-lines {
+        height: 25px;
+        width: 80px;
+        background: repeating-linear-gradient(to right, #000, #000 2px, transparent 2px, transparent 4px, #000 4px, #000 5px, transparent 5px, transparent 8px, #000 8px, #000 11px, transparent 11px, transparent 13px);
+        margin-bottom: 3px;
+    }
+    .barcode-text { font-size: 0.55rem; font-weight: bold; font-family: monospace; letter-spacing: 1px; }
     </style>
 </head>
 <body>
@@ -245,43 +387,49 @@
 
     <div class="magazine-wrapper">
         
-        <!-- СТРАНИЦА 1: ОБЛОЖКА -->
+                <!-- СТРАНИЦА 1: ОБЛОЖКА -->
         <div class="mag-page active">
-            <div class="cover-page">
-                <div>
-                    <div class="cover-masthead">GLAMOUR & ПЫЛЬ</div>
-                    <div class="cover-subbar">
-                        <span>ИСТОРИЧЕСКИЙ СПЕЦВЫПУСК</span>
-                        <span>№ 01 (2000–2008)</span>
-                        <span>ЦЕНА: В КРЕДИТ</span>
-                    </div>
+            
+            <!-- НОВАЯ ГЛЯНЦЕВАЯ ОБЛОЖКА -->
+            <div class="glossy-cover">
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=800&auto=format&fit=crop" class="cover-image" alt="Обложка журнала">
+                <div class="cover-overlay"></div>
+
+                <div class="masthead">GLAMOUR</div>
+                <div class="sub-masthead">RUSSIAN EDITION • АПРЕЛЬ 2005</div>
+
+                <div class="main-teaser">
+                    <h1>БЛЕСК И <span>НИЩЕТА</span></h1>
+                    <p>Великое осыпание страз</p>
                 </div>
-                
-                <div class="cover-grid">
-                    <div class="cover-headlines">
-                        <h1>«Гламур» и Мода: <br><span>Блеск и Нищета</span> Нулевых</h1>
-                        <ul class="cover-teasers">
-                            <li><strong>Экономика:</strong> Как нефть по $140 и экспресс-кредиты превратили страну в подиум.</li>
-                            <li><strong>Дресс-код:</strong> Розовый велюр Juicy Couture, брови-ниточки и загар «курица гриль».</li>
-                            <li><strong>Контраст:</strong> Почему норковая шуба в долг и джинсы на картонке стали символами эпохи.</li>
-                            <li><strong>Финал:</strong> Как кризис осенью 2008 года в один день отменил роскошь.</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <div class="cover-photo-card">
-                            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=800&auto=format&fit=crop" onerror="this.src='https://placehold.co/400x300/ffe6f2/e60073?text=Cover+Photo'" alt="Обложка номера">
-                            <div style="font-family: 'Segoe UI', sans-serif; font-size: 0.85rem; color: #555; margin-top: 5px;">📸 Эстетика Y2K, стразы и розовый велюр</div>
-                        </div>
-                    </div>
+
+                <div class="teaser teaser-top-left">
+                    <span>ЭКСКЛЮЗИВ!</span>
+                    СОБЧАК<br>ОТКРОВЕНИЯ<br>О ВЕЛЮРЕ
+                </div>
+                <div class="teaser teaser-bottom-left">
+                    ПСИХОЛОГИЯ:<br>ЗАЧЕМ БРАТЬ<br>ШУБУ В КРЕДИТ?
+                </div>
+
+                <div class="teaser teaser-top-right">
+                    <span>СВЕТСКАЯ ЖИЗНЬ</span>
+                    КАК ПРОЙТИ<br>ФЕЙС-КОНТРОЛЬ<br>В «ДЯГИЛЕВ»
+                </div>
+                <div class="teaser teaser-bottom-right">
+                    СПЛЕТНИ:<br>ПЭРИС ХИЛТОН<br>В МОСКВЕ!
                 </div>
 
                 <div class="cover-footer">
-                    <div class="barcode">|||| ||| || |||| | ISSN 2000-2008</div>
-                    <button class="start-read-btn" onclick="changePage(1)">Листать журнал →</button>
+                    <div class="price-tag">Цена: 1 кредит</div>
+                    <div class="barcode">
+                        <div class="barcode-lines"></div>
+                        <div class="barcode-text">ISSN 2000-2008</div>
+                    </div>
                 </div>
             </div>
-        </div>
+            <!-- КОНЕЦ ОБЛОЖКИ -->
 
+        </div>
         <!-- СТРАНИЦА 2: СОДЕРЖАНИЕ -->
         <div class="mag-page">
             <div class="running-head"><span>GLAMOUR & ПЫЛЬ • СПЕЦВЫПУСК</span><span>СТРАНИЦА 02</span></div>
