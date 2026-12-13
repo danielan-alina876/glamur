@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLAMOUR &amp; ПЫЛЬ • Спецвыпуск: Блеск и Нищета Нулевых</title>
+    <style>
+        :root {
+            --pink: #e60073;
+            --hot-pink: #ff1a8c;
+            --soft-pink: #ffe6f2;
+            --gold: #d4af37;
+            --bright-gold: #ffd700;
+            --black: #121212;
+            --paper: #fffcfd;
+            --gray-bg: #e5e2dc;
+            --text: #222222;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: radial-gradient(circle at top, #3a1c2e 0%, #140a10 100%);
+            color: var(--text);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            min-height: 100vh;
+            padding: 15px 10px 85px;
+        }
+
+        /* Верхняя панель навигации как оглавление журнала */
+        .mag-nav {
+            max-width: 1120px;
+            margin: 0 auto 15px;
+            background: var(--black);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .nav-tab {
+            background: transparent;
+            color: #f5f5f5;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 7px 13px;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--hot-pink);
+            color: var(--bright-gold);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(90deg, var(--pink), var(--hot-pink));
+            color: white;
+            border-color: var(--bright-gold);
+            font-weight: bold;
+            box-shadow: 0 0 12px rgba(255, 26, 140, 0.6);
+        }
+
+        /* Контейнер журнального разворота */
+        .magazine-wrapper {
+            max-width: 1120px;
+            margin: 0 auto;
+            perspective: 1800px;
+        }
+
+        .mag-page {
+            display: none;
+            background: var(--paper);
+            border-radius: 6px 18px 18px 6px;
+            box-shadow:
+                -8px 0 15px rgba(0,0,0,0.4),
+                0 20px 50px rgba(0,0,0,0.75),
+                inset 18px 0 28px -15px rgba(0,0,0,0.22);
+            border: 1px solid #d9c5ce;
+            min-height: 760px;
+            overflow: hidden;
+            animation: pageFlip 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        .mag-page.active { display: block; }
+
+        @keyframes pageFlip {
+            0% {
+                opacity: 0;
+                transform: rotateY(-14deg) translateX(25px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: rotateY(0deg) translateX(0) scale(1);
+            }
+        }
+
+        /* Колонтитул страницы */
+        .running-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 35px;
+            border-bottom: 1px solid #e0ccd5;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #777;
+            background: #fff8fb;
+        }
+
+        .running-head strong { color: var(--pink); }
+
+        .page-inner { padding: 35px 45px 45px; }
+
+        /* СТРАНИЦА 1: ОБЛОЖКА ЖУРНАЛА */
+        .cover-page {
+            background:
+                linear-gradient(160deg, rgba(230,0,115,0.86) 0%, rgba(45,10,30,0.88) 100%),
+                url('https://unsplash.com') center/cover no-repeat;
+            color: white;
+            padding: 35px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 760px;
+        }
+
+        .cover-top { text-align: center; }
+
+        .cover-masthead {
+            font-size: clamp(3.4rem, 9vw, 6.8rem);
+            font-weight: bold;
+            letter-spacing: 10px;
+            line-height: 0.95;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5), 3px 3px 0 var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .cover-subbar {
+            display: flex;
+            justify-content: space-between;
+            border-top: 2px solid var(--bright-gold);
+            border-bottom: 2px solid var(--bright-gold);
+            padding: 6px 10px;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--bright-gold);
+        }
+
+        .cover-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 30px;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .cover-headlines h1 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            line-height: 1.15;
+            margin-bottom: 18px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .cover-headlines h1 span {
+            color: var(--bright-gold);
+            font-style: italic;
+        }
+
+        .cover-teasers {
+            list-style: none;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .cover-teasers li {
+            margin-bottom: 12px;
+            padding-left: 14px;
+            border-left: 3px solid var(--bright-gold);
+            font-size: 1rem;
+        }
+
+        .cover-teasers strong {
+            color: var(--bright-gold);
+            text-transform: uppercase;
+            display: block;
+            font-size: 0.85rem;
+        }
+
+        .cover-photo-card {
+            background: white;
+            padding: 10px 10px 15px;
+            border-radius: 4px;
+            transform: rotate(2deg);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            color: var(--black);
+            text-align: center;
+        }
+
+        .cover-photo-card img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .cover-photo-card span {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.82rem;
+            font-weight: bold;
+            color: var(--pink);
+            text-transform: uppercase;
+        }
+
+        .cover-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .barcode {
+            background: white;
+            color: black;
+            padding: 8px 14px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.78rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .start-read-btn {
+            background: var(--bright-gold);
+            color: var(--black);
+            border: none;
+            padding: 15px 32px;
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            transition: 0.2s;
+        }
+
+        .start-read-btn:hover {
+            background: white;
+            transform: scale(1.04);
+        }
+
+        /* Журнальная типографика внутри статей */
+        .rubric-tag {
+            display: inline-block;
+            background: var(--pink);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 4px 12px;
+            margin-bottom: 10px;
+        }
+
+        .article-title {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            line-height: 1.15;
+            color: var(--black);
+            margin-bottom: 14px;
+            border-bottom: 3px solid var(--pink);
+            padding-bottom: 12px;
+        }
+
+        .lead-text {
+            font-size: 1.15rem;
+            font-style: italic;
+            color: #444;
+            margin-bottom: 25px;
+            line-height: 1.55;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .article-text p {
+            margin-bottom: 15px;
+            font-size: 1.02rem;
+            text-align: justify;
+        }
+
+        .dropcap::first-letter {
+            float: left;
+            font-size: 3.6rem;
+            line-height: 0.82;
+            padding-right: 10px;
+            padding-top: 4px;
+            color: var(--pink);
+            font-weight: bold;
+        }
+
+        .pull-quote {
+            background: var(--soft-pink);
+            border-left: 5px solid var(--pink);
+            padding: 18px 20px;
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 1.08rem;
+            color: #5c002e;
+        }
+
+        /* Фото-карточки в журнальном стиле */
+        .photo-figure {
+            background: white;
+            border: 1px solid #e2cdd6;
+            padding: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            margin-bottom: 18px;
+        }
+
+        .photo-figure img {
+            width: 100%;
+height: 250px;
+object-fit: cover;
+display: block;
+background: #f3e5ec;
+}
+.photo-caption {
+margin-top: 8px;
+font-family: 'Segoe UI', sans-serif;
+font-size: 0.82rem;
+color: #555;
+line-height: 1.4;
+}
+.photo-caption strong { color: var(--pink); }
+.gallery-3 {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 18px;
+margin-top: 20px;
+}
+/* Содержание номера (Стр. 2) */
+.toc-list {
+list-style: none;
+margin-top: 15px;
+}
+.toc-item {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+padding: 12px 14px;
+border-bottom: 1px dashed #cfa8ba;
+cursor: pointer;
+transition: 0.2s;
+}
+.toc-item:hover {
+background: var(--soft-pink);
+padding-left: 20px;
+}
+.toc-num {
+font-family: 'Segoe UI', sans-serif;
+font-weight: bold;
+color: var(--pink);
+font-size: 1.1rem;
+margin-right: 12px;
+}
+.toc-title { font-weight: bold; font-size: 1.08rem; }
+.toc-desc { display: block; font-size: 0.88rem; color: #666; font-family: 'Segoe UI', sans-serif; }
+/* Исторический таймлайн (Стр. 3) */
+.timeline-table {
+width: 100%;
+border-collapse: collapse;
+margin: 20px 0;
+font-family: 'Segoe UI', sans-serif;
+font-size: 0.92rem;
+}
+.timeline-table th {
+background: var(--black);
+color: var(--bright-gold);
+padding: 10px;
+text-align: left;
+}
+.timeline-table td {
+padding: 10px;
+border-bottom: 1px solid #e0ccd5;
+}
+.timeline-table tr:nth-child(even) { background: #fff5fa; }
+/* Контрастный разворот Нищета (Стр. 6) */
+.poverty-page { background: #efede8; }
+.contrast-card {
+display: grid;
+grid-template-columns: 1fr 1fr;
+border: 2px solid #888;
+background: white;
+margin-bottom: 20px;
+}
+.c-glam {
+padding: 18px;
+background: #fff0f7;
+border-right: 2px dashed #888;
+}
+.c-real {
+padding: 18px;
+background: #e6e3dc;
+}
+.badge-sm {
+font-family: 'Segoe UI', sans-serif;
+font-size: 0.72rem;
+font-weight: bold;
+padding: 3px 8px;
+text-transform: uppercase;
+display: inline-block;
+margin-bottom: 6px;
+}
+.b-pink { background: var(--pink); color: white; }
+.b-gray { background: #333; color: white; }
+/* Нижняя панель перелистывания */
+.bottom-controls {
+position: fixed;
+bottom: 0; left: 0; right: 0;
+background: rgba(18, 18, 18, 0.96);
+border-top: 2px solid var(--gold);
+padding: 10px 20px;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 25px;
+z-index: 999;
+font-family: 'Segoe UI', sans-serif;
+}
+.flip-btn {
+background: var(--pink);
+color: white;
+border: 1px solid var(--bright-gold);
+padding: 8px 20px;
+border-radius: 20px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.2s;
+}
+.flip-btn:disabled {
+background: #444;
+border-color: #666;
+color: #999;
+cursor: not-allowed;
+}
+.page-indicator {
+color: var(--bright-gold);
+font-weight: bold;
+font-size: 0.95rem;
+letter-spacing: 1px;
+}
+/* Тест */
+.quiz-item { margin-bottom: 18px; padding: 14px; background: #fff5fa; border: 1px solid #f0c2d8; border-radius: 8px; }
+.quiz-item p { font-weight: bold; margin-bottom: 8px; font-family: 'Segoe UI', sans-serif; }
+.quiz-item label { display: block; margin-bottom: 6px; cursor: pointer; font-family: 'Segoe UI', sans-serif; font-size: 0.94rem; }
+@media (max-width: 820px) {
+.cover-grid, .two-col, .gallery-3, .contrast-card { grid-template-columns: 1fr; }
+.page-inner, .cover-page { padding: 22px 18px; }
+.running-head { padding: 10px 18px; font-size: 0.7rem; }
+}
+
+
+Обложка
+Стр. 2 • Содержание
+Стр. 3 • Истоки 2000-х
+Стр. 4 • Коды гламура
+Стр. 5 • Иконы и медиа
+Стр. 6 • Изнанка и рынки
+Стр. 7 • Кризис 2008 и Y2K
+Стр. 8 • Тест и источники
+GLAMOUR & ПЫЛЬ
+
+ИСТОРИКО-КУЛЬТУРОЛОГИЧЕСКИЙ СПЕЦВЫПУСК
+№ 01 (2000–2008)
+ЦЕНА: В КРЕДИТ
+
+«Гламур» и Мода:
+Блеск и Нищета Нулевых
+• Как нефть по $140 и потребительские кредиты превратили страну в подиум.
+• Розовый велюр Juicy Couture, брови-ниточки, загар «курица гриль» и логомания.
+• Почему норковая шуба в кредит и джинсы на картонке стали символами десятилетия.
+• Как кризис осенью 2008 года в один день отменил роскошь.
+Главный тренд десятилетия: «Дорого-богато»
+
+|||| ||| || |||| | ||| ||||
+
+ISSN 2000-2008 • АРХИВ ЭПОХИ
+
+Листать журнал →
+
+
+GLAMOUR & ПЫЛЬ • СПЕЦВЫПУСК
+СТРАНИЦА 02
+
+
+Слово редактора и навигация
+Содержание номера: Зачем изучать моду нулевых?
+В исторической науке повседневная одежда и глянцевые журналы считаются такими же важными документами эпохи, как официальные хроники. Десятилетие 2000–2008 годов стало уникальным временем в новейшей истории России: после тяжелого советского дефицита и турбулентных 1990-х общество впервые столкнулось с потребительским изобилием.
+Слово «гламур» (от англ. glamour — шарм, обаяние) в западной культуре означало сдержанный голливудский шик. Однако на российской почве оно превратилось в социальную религию демонстративного потребления: если у человека появлялись деньги, об этом немедленно должны были узнать все окружающие.
+«Парадокс нулевых заключается в том, что ослепительный глянцевый блеск и суровая бытовая нищета не противоречили друг другу, а существовали в неразрывной связке».
+
+Рубрики этого выпуска:
+ИСТОРИЯ ПОВСЕДНЕВНОСТИ • ЭКОНОМИКА И ОБЩЕСТВО
+СТРАНИЦА 03
+
+
+Исторический фундамент
+Как «тучные» нулевые породили культ роскоши
+Три главных фактора, объясняющих, почему именно в 2000–2008 годах стразы, меха и логотипы стали главным языком общения в обществе.
+Первым фактором стал беспрецедентный экономический рост. Если в 1999–2000 годах баррель нефти стоил около 25–28 долларов, то к лету 2008 года его цена достигла исторического пика в 140 долларов. В страну хлынули нефтедоллары, сформировался городской средний класс, а в крупных городах открылись первые западные бутики и торгово-развлекательные центры.
+Второй фактор — психологическая компенсация. Поколение, пережившее пустые полки позднего СССР и гиперинфляцию 1990-х, стремилось наверстать упущенное. Одежда перестала быть просто защитой от холода: она превратилась в главный маркер социального статуса, который должен был кричать о достатке владельца.
+Третий фактор — потребительский кредитный бум. В середине 2000-х банки начали массово выдавать экспресс-кредиты прямо в магазинах. Это стерло внешнюю границу между богатыми и людьми со скромным доходом.
+Потребительский бум: В 2000-е поход в торговый центр за брендовыми вещами стал главным видом воскресного досуга горожан.
+
+Год	Ключевое событие эпохи
+2000	Переход от «бандитских» 90-х к гламуру; в моду входят джинсы клеш и мобильные телефоны.
+2004	Запуск журнала Glamour в России и старт телепроекта «Дом-2».
+2006	Абсолютный пик гламура: открытие клуба «Дягилев», розовый велюр и стразы везде.
+2008	Мировой финансовый кризис резко обрывает эпоху демонстративной роскоши.
+
+ЧАСТЬ I • «БЛЕСК» • ЭСТЕТИКА Y2K
+СТРАНИЦА 04
+
+
+Анатомия стиля
+Униформа 2000-х: Велюр, низкая посадка и бьюти-жертвы
+Мода нулевых не знала полутонов: если каблук — то 12 сантиметров, если логотип — то на всю грудь, если загар — то круглый год.
+1. Плюш и стразы: Розовый велюровый костюм Juicy Couture стал главной униформой светских девушек — от прогулок с собачкой до перелетов бизнес-классом.
+2. Низкая посадка и логомания: Джинсы с экстремально заниженной талией в сочетании с широкими ремнями со стразами D&G требовали идеальной осанки.
+3. Бьюти-стандарты: Тонкие брови-ниточки, перламутровая помада, автозагар оттенка «курица гриль» и длинные акриловые ногти с росписью.
+
+Феномен логомании. В 2000-е годы одежда без опознавательных знаков считалась пустой тратой денег. Названия брендов (Dolce & Gabbana, Louis Vuitton, Roberto Cavalli, Gucci) печатались максимально крупно, выкладывались стразами или тиснились на пряжках ремней.
+Гаджет как украшение. Мобильный телефон перестал быть средством связи и стал аксессуаром. Культовая тонкая раскладушка Motorola RAZR V3 (особенно в розовом цвете) или телефоны Nokia массово инкрустировались стразами Swarovski и украшались меховыми брелоками.
+ЧАСТЬ I • «БЛЕСК» • МЕДИА И КУМИРЫ
+СТРАНИЦА 05
+
+
+Культурный код
+Глянцевая библия, MTV и феномен «Рублевки»
+Учебник красивой жизни: Тиражи российских версий Cosmopolitan и Glamour в середине 2000-х достигали рекордных значений.
+
+
+
+Культ ночных клубов: Фейс-контроль в закрытые заведения («Дягилев», «Рай») стал главным социальным фильтром столицы.
+
+Главными проводниками гламурной идеологии стали глянцевые журналы и музыкальные телеканалы. Для миллионов читательниц по всей стране журналы Cosmopolitan, Glamour, ELLE и Vogue служили пошаговой инструкцией: как одеваться, как общаться с мужчинами и как соответствовать стандартам «успешного успеха».
+Западные и российские иконы стиля. На Западе эталоном эпохи стала наследница гостиничной империи Пэрис Хилтон с ее розовыми нарядами и крошечной собачкой чихуахуа в сумке. В России главным лицом гламура стала телеведущая Ксения Собчак, объединившая образ светской львицы Рублевки и ведущей самого популярного реалити-шоу страны — «Дома-2».
+Влияние телевидения. Клипы на каналах MTV и МУЗ-ТВ (Тимати, «ВИА Гра», «Блестящие»), а также сериалы «Секс в большом городе», «Моя прекрасная няня» и «Не родись красивой» (где сюжет строился вокруг чудесного превращения «дурнушки» в гламурную красавицу) закрепили в массовом сознании мысль: правильный гардероб способен изменить судьбу.
+«Рублевка в 2000-е превратилась из географического названия подмосковного шоссе в мифологическую страну вечного праздника, описанную в бестселлерах Оксаны Робски».
+
+
+
+
+ЧАСТЬ II • «НИЩЕТА» • СОЦИАЛЬНЫЙ КОНТРАСТ
+СТРАНИЦА 06
+
+
+Обратная сторона медали
+Изнанка глянцевой мечты: «Казаться, а не быть»
+Глянцевый идеал требовал огромных затрат, но реальные зарплаты большинства жителей страны оставались скромными. Это породило феномен имитации роскоши.
+Глянец: Ожидание
+Бутики Третьяковского проезда
+Оригинальные коллекции Dolce & Gabbana и Louis Vuitton, персональные консультанты и закрытые показы для элиты.
+Быт: Реальность
+Черкизовский рынок на картонке
+«Черкизон» в Москве и вещевые рынки в регионах одевали 90% страны. Примерка джинсов на картонке в минус двадцать за шторкой и реплики Abibas и D&G («Дорого и Глупо»).
+Глянец: Ожидание
+Статусные атрибуты элиты
+Телефон Vertu за несколько тысяч долларов, норковая шуба в пол и престижная иномарка как пропуск в высший свет.
+Быт: Реальность
+Понты в потребительский кредит
+Покупка шубы или дорогого телефона в долг на несколько лет при жизни в съемной «хрущевке» и нулевом балансе на счете для звонков.
+Народный гламур: Вещевые рынки 2000-х мгновенно копировали любой тренд из телевизора, делая стразы доступными каждому.
+
+Контраст среды и психологическая цена. Визуальный парадокс 2000-х заключался в столкновении вечерних нарядов с постсоветской повседневностью: девушки на двенадцатисантиметровых шпильках шли по разбитому асфальту мимо панельных домов или фотографировались в блестящих платьях на фоне настенных ковров.
+Кроме того, жесткие стандарты красоты 90-60-90 привели к распространению экстремальных диет, расстройств пищевого поведения и злоупотреблению соляриями.
+ИСТОРИЧЕСКАЯ ПЕРСПЕКТИВА • 2008–2020-е
+СТРАНИЦА 07
+
+
+Смена эпох
+Великое осыпание страз (2008) и возвращение Y2K
+Праздник демонстративного потребления оборвался осенью 2008 года. Мировой финансовый кризис привел к падению цен на нефть, сокращению доходов и сворачиванию легких кредитов. Буквально за несколько месяцев кричащая роскошь, золотые цепи, стразы и пафосные вечеринки превратились из признака успеха в символ безвкусицы.
+2010-е: Эпоха хипстеров и нормкора. На смену гламурным дивам пришло новое поколение городских жителей — хипстеры. Их культурными кодами стали клетчатые рубашки, кеды, винтаж, интерес к независимому кино, экологии и интеллектуальному досугу. Позднее сформировался нормкор — стиль осознанной простоты и отказа от видимых логотипов.
+2020-е: Почему Y2K снова в моде? Сегодня поколение Z активно возвращает эстетику нулевых в гардероб. Однако современные молодые люди носят велюровые костюмы и джинсы с низкой посадкой с легкой иронией и через призму секонд-хендов — полностью освободив этот стиль от кредитной гонки и социального надрыва 2000-х.
+Новое прочтение: В 2020-х эстетика Y2K стала частью винтажной культуры и способом самовыражения без жестких рамок.
+Главный вывод исследования:
+
+Мода нулевых была не просто набором странных трендов, а способом общества психологически преодолеть бедность 1990-х и научиться жить в условиях потребительской свободы.
+
+
+
+
+ИНТЕРАКТИВ И БИБЛИОГРАФИЯ • ФИНАЛ НОМЕРА
+СТРАНИЦА 08
+
+
+Проверь себя
+Тест: Пройдешь ли ты фейс-контроль в 2006 год?
+1. Какой наряд ты выберешь для главной вечеринки пятницы?
+ Розовый велюровый костюм со стразами и 12-сантиметровые шпильки
+ Джинсы с низкой посадкой и ремень D&G с вещевого рынка
+ Удобное худи оверсайз и базовые кроссовки
+2. Как ты распорядишься неожиданной премией?
+ Оформлю в кредит норковую шубу и розовую Motorola RAZR V3
+ Куплю абонемент в солярий и свежий номер Cosmopolitan
+ Отложу на накопительный счет под процент
+3. Где должна состояться твоя лучшая фотосессия 2005 года?
+ У входа в закрытый клуб «Дягилев» или на Рублевке
+ В вечернем платье со стразами на фоне ковра на стене
+ В минималистичной фотостудии без лишних деталей
+Узнать вердикт фейс-контроля
+
+Источники и литература по теме
+• Ильин В. И. Потребление как дискурс. — СПб.: Интерсоцис (анализ демонстративного потребления в России 2000-х).
+• Рудова О. Е. Гламур как феномен современной массовой культуры // Вестник культурологии.
+• Вайнштейн О. Б. Очерки по истории моды и повседневности.
+• Архивы периодики: выпуски журналов Cosmopolitan Russia, Glamour Russia и Vogue Russia за 2000–2008 гг.
+• Историко-культурологические обзоры: материалы проектов The Blueprint, Т—Ж и лекции историков моды об эстетике Y2K и постсоветском гламуре.
+Выходные данные проекта:
+
+Исследовательский проект по истории повседневности и моды 2000-х годов: «„Гламур“ и Мода: Блеск и Нищета Нулевых».
+
+
+
+
+← Предыдущая
+Обложка (1 / 8)
+Следующая →
+let currentPage = 0;
+const pages = document.querySelectorAll('.mag-page');
+const tabs = document.querySelectorAll('.nav-tab');
+const pageNames = [
+'Обложка',
+'Содержание',
+'Истоки 2000-х',
+'Коды гламура',
+'Иконы и медиа',
+'Изнанка и рынки',
+'Кризис 2008 и Y2K',
+'Тест и источники'
+];
+function goToPage(index) {
+if (index < 0 || index >= pages.length) return;
+pages[currentPage].classList.remove('active');
+tabs[currentPage].classList.remove('active');
+currentPage = index;
+pages[currentPage].classList.add('active');
+tabs[currentPage].classList.add('active');
+document.getElementById('prevBtn').disabled = (currentPage === 0);
+document.getElementById('nextBtn').disabled = (currentPage === pages.length - 1);
+document.getElementById('pageIndicator').textContent =
+${pageNames[currentPage]} (${currentPage + 1} / ${pages.length});
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function changePage(step) {
+goToPage(currentPage + step);
+}
+// Перелистывание стрелками клавиатуры
+document.addEventListener('keydown', function(e) {
+if (e.key === 'ArrowRight') changePage(1);
+if (e.key === 'ArrowLeft') changePage(-1);
+});
+function evaluateQuiz() {
+const q1 = document.querySelector('input[name="q1"]:checked');
+const q2 = document.querySelector('input[name="q2"]:checked');
+const q3 = document.querySelector('input[name="q3"]:checked');
+const out = document.getElementById('quizOutput');
+if (!q1 || !q2 || !q3) {
+out.style.display = 'block';
+out.textContent = 'Пожалуйста, ответь на все три вопроса теста!';
+return;
+}
+const total = parseInt(q1.value) + parseInt(q2.value) + parseInt(q3.value);
+out.style.display = 'block';
+if (total >= 5) {
+out.textContent = '💎 Вердикт: ВИП-ложа открыта! Ты — стопроцентная звезда эпохи гламура 2006 года.';
+} else if (total >= 2) {
+out.textContent = '🛍️ Вердикт: Фейс-контроль пройден! Ты идеально балансируешь между глянцевой мечтой и реалиями 2000-х.';
+} else {
+out.textContent = '👟 Вердикт: Охрана тебя не пропустила — ты явно гость из 2020-х с рациональным взглядом на жизнь.';
+}
+}
